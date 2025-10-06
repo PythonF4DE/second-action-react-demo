@@ -1,5 +1,5 @@
 name: Test Project
-on: push
+on: push # can specify multiple with [ push, workflow_dispatch]
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -15,6 +15,7 @@ jobs:
       - name: Run test
         run: npm test
   deploy:
+    needs: test # means that deploy stage is dependant on test stage and will only start after test is done
     runs-on: ubuntu-latest
     steps:
       - name: Get code
